@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+export default mongoose.model('RecentlyViewed', new mongoose.Schema({ user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, property: { type: mongoose.Schema.Types.ObjectId, ref: 'Property', required: true } }, { timestamps: true, indexes: [{ fields: { user: 1, property: 1 }, options: { unique: true } }, { fields: { user: 1, updatedAt: -1 } }] }));

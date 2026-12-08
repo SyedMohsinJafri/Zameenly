@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+export default mongoose.model('Review', new mongoose.Schema({ author: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, rating: { type: Number, required: true, min: 1, max: 5 }, text: { type: String, required: true, maxlength: 1500 }, status: { type: String, enum: ['Pending','Approved','Rejected'], default: 'Pending' } }, { timestamps: true }));

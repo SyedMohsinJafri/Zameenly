@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema = new mongoose.Schema({ property: { type: mongoose.Schema.Types.ObjectId, ref: 'Property', required: true }, agent: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, customer: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, name: { type: String, required: true }, email: { type: String, required: true }, phone: String, message: { type: String, required: true, maxlength: 2000 }, status: { type: String, enum: ['New','Contacted','Closed'], default: 'New' } }, { timestamps: true });
+export default mongoose.model('Inquiry', schema);
